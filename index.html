@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#315b50">
+  <title>برنامه‌یار مدرسه</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="logo">ب</div><div><h1>برنامه‌یار مدرسه</h1><p>برنامه کلاس و پیگیری تکالیف</p></div></div>
+    <span class="today" id="today"></span>
+  </header>
+  <main class="wrap">
+    <section class="intro">
+      <div><p class="eyebrow">مدیریت ساده کلاس</p><h2>همه برنامه‌های کلاس، یک‌جا</h2><p>برنامه هفتگی را ثبت کن، تکلیف بده و وضعیت انجام آن را پیگیری کن.</p></div>
+      <div class="intro-icon">▤</div>
+    </section>
+    <section class="stats">
+      <article><span>درس‌های برنامه‌ریزی‌شده</span><strong id="lessonCount">۰</strong></article>
+      <article><span>تکالیف ثبت‌شده</span><strong id="homeworkCount">۰</strong></article>
+      <article><span>تکالیف انجام‌شده</span><strong id="doneCount">۰</strong></article>
+    </section>
+    <nav class="tabs">
+      <button class="tab active" data-tab="schedule">برنامه هفتگی</button>
+      <button class="tab" data-tab="homework">تکالیف</button>
+    </nav>
+    <section id="schedulePanel" class="panel">
+      <div class="section-head"><div><h3>برنامه هفتگی کلاس</h3><p>درس‌ها و ساعت هر جلسه را وارد کن.</p></div><button class="primary" id="openLesson">＋ افزودن درس</button></div>
+      <div class="filter-row"><label for="dayFilter">نمایش روز:</label><select id="dayFilter"><option value="همه">همه روزها</option><option>شنبه</option><option>یکشنبه</option><option>دوشنبه</option><option>سه‌شنبه</option><option>چهارشنبه</option><option>پنجشنبه</option></select></div>
+      <div id="lessonList" class="item-list"></div>
+    </section>
+    <section id="homeworkPanel" class="panel hidden">
+      <div class="section-head"><div><h3>پیگیری تکالیف</h3><p>تکالیف را ثبت و پس از انجام علامت‌گذاری کن.</p></div><button class="primary" id="openHomework">＋ افزودن تکلیف</button></div>
+      <div class="filter-row"><label for="statusFilter">وضعیت:</label><select id="statusFilter"><option value="همه">همه</option><option value="در انتظار">در انتظار</option><option value="انجام‌شده">انجام‌شده</option></select></div>
+      <div id="homeworkList" class="item-list"></div>
+    </section>
+    <footer>اطلاعات فقط در همین مرورگر ذخیره می‌شود؛ برای استفاده آزمایشی و نمونه‌کار.</footer>
+  </main>
+
+  <dialog id="lessonDialog">
+    <form id="lessonForm" method="dialog">
+      <div class="dialog-head"><h3>افزودن درس به برنامه</h3><button type="button" class="close" data-close="lessonDialog">×</button></div>
+      <label>روز هفته<select name="day" required><option>شنبه</option><option>یکشنبه</option><option>دوشنبه</option><option>سه‌شنبه</option><option>چهارشنبه</option><option>پنجشنبه</option></select></label>
+      <label>نام درس<input name="subject" required placeholder="مثلاً ریاضی"></label>
+      <div class="two"><label>از ساعت<input name="start" type="time" required value="08:00"></label><label>تا ساعت<input name="end" type="time" required value="08:45"></label></div>
+      <label>توضیح کوتاه (اختیاری)<input name="note" placeholder="مثلاً فصل سوم"></label>
+      <button class="primary full" type="submit">ذخیره برنامه</button>
+    </form>
+  </dialog>
+  <dialog id="homeworkDialog">
+    <form id="homeworkForm" method="dialog">
+      <div class="dialog-head"><h3>ثبت تکلیف جدید</h3><button type="button" class="close" data-close="homeworkDialog">×</button></div>
+      <label>عنوان تکلیف<input name="title" required placeholder="مثلاً حل تمرین صفحه ۲۵"></label>
+      <label>درس<input name="subject" required placeholder="مثلاً علوم"></label>
+      <label>مهلت انجام<input name="due" type="date" required></label>
+      <label>توضیحات (اختیاری)<textarea name="note" rows="3" placeholder="جزئیات تکلیف..."></textarea></label>
+      <button class="primary full" type="submit">ثبت تکلیف</button>
+    </form>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
